@@ -42,14 +42,17 @@ body {
     top:5px;
 }
 
-.altruistCell {
+.susceptibleCell {
     background-color: lightblue;
 }
-.egoistCell {
-    background-color: lightsalmon;
-}
-.hooliganCell {
+.infectedCell {
     background-color: lightgreen;
+}
+.recoveredCell {
+    background-color: lightgray;
+}
+.wallCell {
+    background-color: black;
 }
 
 #buttonContainer {

@@ -40,14 +40,17 @@
             </div>
         </div>
         <div id="buttonContainer">
-            <div id="altruistButton" class="agentButton">
-                <p>Altruist</p>
+            <div id="susceptibleButton" class="agentButton">
+                <p>Susceptible</p>
             </div>
-            <div id="egoistButton" class="agentButton">
-                <p>Egoist</p>
+            <div id="infectedButton" class="agentButton">
+                <p>Infected</p>
             </div>
-            <div id="hooliganButton" class="agentButton">
-                <p>Hooligan</p>
+            <div id="recoveredButton" class="agentButton">
+                <p>Recovered</p>
+            </div>
+            <div id="wallButton" class="agentButton">
+                <p>Wall</p>
             </div>
         </div>
 
@@ -86,39 +89,15 @@
             <div id = "randomSliders">
             <input
                     type="range"
-                    id="altruistSlider"
-                    name="altruistSlider"
+                    id="infectedSlider"
+                    name="infectedSlider"
                     value="50"
                     min="0"
                     max="100"
                     step="1"
                     class = "sliders"
             />
-            <label for="altruistSlider"><span id="altruistValue"></span> % altruists</label>
-
-            <input
-                    type="range"
-                    id="egoistSlider"
-                    name="egoistSlider"
-                    value="50"
-                    min="0"
-                    max="100"
-                    step="1"
-                    class = "sliders"
-            />
-            <label for="egoistSlider"><span id="egoistValue"></span> % egoists</label>
-
-            <input
-                    type="range"
-                    id="hooliganSlider"
-                    name="hooliganSlider"
-                    value="0"
-                    min="0"
-                    max="100"
-                    step="1"
-                    class = "sliders"
-            />
-            <label for="hooliganSlider"><span id="hooliganValue"></span> % hooligans</label>
+            <label for="infectedSlider"><span id="infectedValue"></span> % infected</label>
             </div>
         </div>
     </div>

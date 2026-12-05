@@ -2,55 +2,56 @@
 let gridContainer = document.getElementById('gridContainer');
 
 //Initialize the altruist / egoist / hooligan buttons
-let altruistButton = document.getElementById("altruistButton");
-let egoistButton = document.getElementById("egoistButton");
-let hooliganButton = document.getElementById("hooliganButton");
-altruistButton.style.setProperty("background-color","#d3d3d3");
-egoistButton.style.setProperty("background-color","#FFFFFF");
-hooliganButton.style.setProperty("background-color","#FFFFFF");
+let susceptibleButton = document.getElementById("susceptibleButton");
+let infectedButton = document.getElementById("infectedButton");
+let recoveredButton = document.getElementById("recoveredButton");
+susceptibleButton.style.setProperty("background-color","#d3d3d3");
+infectedButton.style.setProperty("background-color","#FFFFFF");
+recoveredButton.style.setProperty("background-color","#FFFFFF");
 
 //Global variable for determining which agent to update a cell with (draw mode)
-let updateID = "A";
+let updateID = "S";
 
 //Event listeners for when the altruist/egoist buttons are clicked
-altruistButton.addEventListener("click", () => {
-    selectAltruists();
+susceptibleButton.addEventListener("click", () => {
+    selectSusceptibles();
 });
-egoistButton.addEventListener("click", () => {
-    selectEgoists();
+infectedButton.addEventListener("click", () => {
+    selectInfecteds();
 });
-hooliganButton.addEventListener("click", () => {
-    selectHooligans();
+recoveredButton.addEventListener("click", () => {
+    selectRecovereds();
 });
+
 //Self-explanatory I feel. Mostly style stuff
-function selectAltruists() {
-    console.log("Altruist mode engaged");
-    updateID = "A";
-    altruistButton.style.setProperty("background-color","#d3d3d3");
-    egoistButton.style.setProperty("background-color","#FFFFFF");
-    hooliganButton.style.setProperty("background-color","#FFFFFF");
+function selectSusceptibles() {
+    console.log("Susceptible mode engaged");
+    updateID = "S";
+    susceptibleButton.style.setProperty("background-color","#d3d3d3");
+    infectedButton.style.setProperty("background-color","#FFFFFF");
+    recoveredButton.style.setProperty("background-color","#FFFFFF");
 }
-function selectEgoists() {
-    console.log("Egoist mode engaged");
-    updateID = "E";
-    altruistButton.style.setProperty("background-color","#FFFFFF");
-    egoistButton.style.setProperty("background-color","#d3d3d3");
-    hooliganButton.style.setProperty("background-color","#FFFFFF");
+function selectInfecteds() {
+    console.log("Infected mode engaged");
+    updateID = "I";
+    susceptibleButton.style.setProperty("background-color","#FFFFFF");
+    infectedButton.style.setProperty("background-color","#d3d3d3");
+    recoveredButton.style.setProperty("background-color","#FFFFFF");
 }
-function selectHooligans() {
-    console.log("Hooligan mode engaged");
-    updateID = "H";
-    altruistButton.style.setProperty("background-color","#FFFFFF");
-    egoistButton.style.setProperty("background-color","#FFFFFF");
-    hooliganButton.style.setProperty("background-color","#d3d3d3");
+function selectRecovereds() {
+    console.log("Recovered mode engaged");
+    updateID = "R";
+    susceptibleButton.style.setProperty("background-color","#FFFFFF");
+    infectedButton.style.setProperty("background-color","#FFFFFF");
+    recoveredButton.style.setProperty("background-color","#d3d3d3");
 }
 
 //Keyboard support
 let body = document.querySelector("body");
 body.addEventListener("keydown", (e) => {
-    if (e.key === "a") selectAltruists();
-    if (e.key === "e") selectEgoists();
-    if (e.key === "h") selectHooligans();
+    if (e.key === "s") selectSusceptibles();
+    if (e.key === "i") selectInfecteds();
+    if (e.key === "r") selectRecovereds();
     if (e.code === "Space") { //Runs the program on space
         if (!running) {
             running = true;
@@ -119,53 +120,20 @@ speedSlider.addEventListener("input", (event) => {
 });
 
 //Sliders for generating a random grid
-let altruistSliderValue = document.querySelector("#altruistValue");
-let egoistSliderValue = document.querySelector("#egoistValue");
-let hooliganSliderValue = document.querySelector("#hooliganValue");
-let altruistSlider = document.querySelector("#altruistSlider");
-let egoistSlider = document.querySelector("#egoistSlider");
-let hooliganSlider = document.querySelector("#hooliganSlider");
-altruistSliderValue.textContent = altruistSlider.value.toString();
-egoistSliderValue.textContent = egoistSlider.value.toString();
-hooliganSliderValue.textContent = hooliganSlider.value.toString();
-let sliderSelector = 0; //0 for altruist, 1 for egoist, 2 for hooligan
-function updateSliders() {
-    //Function to normalize all 3 sliders to add up to 100
-    //It's not perfect, but it works well enough.
-    let aValue = Number(altruistSlider.value);
-    let eValue = Number(egoistSlider.value);
-    let hValue = Number(hooliganSlider.value);
+let infectedSliderValue = document.querySelector("#infectedValue");
+let infectedSlider = document.querySelector("#infectedSlider");
+infectedSliderValue.textContent = infectedSlider.value.toString();
 
-    let total = aValue + eValue + hValue;
-    console.log(total);
-    if (total !== 100) {
-        altruistSlider.value = Math.floor((aValue / total) * 100);
-        egoistSlider.value = Math.floor((eValue / total) * 100);
-        hooliganSlider.value = 100 - Number(altruistSlider.value) - Number(egoistSlider.value);
-    }
-    altruistSliderValue.textContent = altruistSlider.value.toString();
-    egoistSliderValue.textContent = egoistSlider.value.toString();
-    hooliganSliderValue.textContent = hooliganSlider.value.toString();
-}
 //Event listener for updating the sliders
-altruistSlider.addEventListener("input", () => {
-    sliderSelector = 0;
-    updateSliders();
-});
-egoistSlider.addEventListener("input", () => {
-    sliderSelector = 1;
-    updateSliders();
-});
-hooliganSlider.addEventListener("input", () => {
-    sliderSelector = 2;
-    updateSliders();
+infectedSlider.addEventListener("input", () => {
+    infectedSliderValue.textContent = infectedSlider.value.toString();
 });
 
 //Button to generate a random grid given the slider values
 let generateButton = document.getElementById("generateButton");
 generateButton.style.setProperty("background-color","#FFFFFF");
 generateButton.addEventListener("click", () => {
-    randomizeGameArray(altruistSlider.value,egoistSlider.value,hooliganSlider.value);
+    randomizeGameArray(infectedSlider.value);
     updateCells();
 });
 
@@ -196,18 +164,7 @@ resetButton.addEventListener("click", () => {
         ["","","","","","","","","",""],
         ["","","","","","","","","",""]
     ];
-    scoreArray = [
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0],
-        [0,0,0,0,0,0,0,0,0,0]
-    ];
+
     rowSlider.value = 10;
     rowSliderValue.textContent = "10";
     colSlider.value = 10;
@@ -255,6 +212,8 @@ runButton.addEventListener("click", () => {
 
 //Now we get into the actual code for the simulation
 
+let threshold = 1/2;
+
 //Used for storing the state of the game board
 let gameArray = [
     ["","","","","","","","","",""],
@@ -268,22 +227,6 @@ let gameArray = [
     ["","","","","","","","","",""],
     ["","","","","","","","","",""],
 ];
-
-//Used for storing the score each agent on the board receives each round
-let scoreArray = [
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0]
-]
-
-let costOfA = 1/16; //Must be less than 1/8
 
 //This function updates the size of the grid every time it is called
 function updateGridSize(){
@@ -319,34 +262,34 @@ function cellClick(cell) {
     let cellRow = Math.floor(cell.id / colSlider.value);
     let cellCol = cell.id % colSlider.value;
     updateCell(cell, updateID);
-    if (updateID === "A") gameArray[cellRow][cellCol] = "A";
-    if (updateID === "E") gameArray[cellRow][cellCol] = "E";
-    if (updateID === "H") gameArray[cellRow][cellCol] = "H";
+    if (updateID === "S") gameArray[cellRow][cellCol] = "S";
+    if (updateID === "I") gameArray[cellRow][cellCol] = "I";
+    if (updateID === "R") gameArray[cellRow][cellCol] = "R";
 }
 //Given a cell and a parameter (akin to updateID), update that cell according to the parameter.
 function updateCell(cell, param){
-    if (param === "A") {
-        cell.classList.add("altruistCell");
-        cell.classList.remove("egoistCell");
-        cell.classList.remove("hooliganCell");
-        cell.innerHTML = "<span><strong>A</strong></span>";
+    if (param === "S") {
+        cell.classList.add("susceptibleCell");
+        cell.classList.remove("infectedCell");
+        cell.classList.remove("recoveredCell");
+        cell.innerHTML = "<span><strong>S</strong></span>";
     }
-    if (param === "E") {
-        cell.classList.add("egoistCell");
-        cell.classList.remove("altruistCell");
-        cell.classList.remove("hooliganCell");
-        cell.innerHTML = "<span><strong>E</strong></span>";
+    if (param === "I") {
+        cell.classList.add("infectedCell");
+        cell.classList.remove("susceptibleCell");
+        cell.classList.remove("recoveredCell");
+        cell.innerHTML = "<span><strong>I</strong></span>";
     }
-    if (param === "H") {
-        cell.classList.add("hooliganCell");
-        cell.classList.remove("altruistCell");
-        cell.classList.remove("egoistCell");
-        cell.innerHTML = "<span><strong>H</strong></span>";
+    if (param === "R") {
+        cell.classList.add("recoveredCell");
+        cell.classList.remove("susceptibleCell");
+        cell.classList.remove("infectedCell");
+        cell.innerHTML = "<span><strong>R</strong></span>";
     }
     else if (param === "") {
-        cell.classList.remove("altruistCell");
-        cell.classList.remove("egoistCell");
-        cell.classList.remove("hooliganCell");
+        cell.classList.remove("susceptibleCell");
+        cell.classList.remove("infectedCell");
+        cell.classList.remove("recoveredCell");
         cell.innerHTML = "";
     }
 }
@@ -377,28 +320,21 @@ function updateArray(){
     if(newRow<0){
         for(let i=0; i<Math.abs(newRow);i++){
             gameArray.pop();
-            scoreArray.pop();
         }
         //if new row val is greater add a row(asked AI for method and syntax help)
     }else if(newRow>0){
         for(let i=0; i<newRow;i++){
             let subGameArray = new Array("");
-            let subScoreArray = [0];
             for (let j = 1; j<colSlider.value;j++){
                 subGameArray.push("");
-                subScoreArray.push(0);
             }
             gameArray.push(subGameArray);
-            scoreArray.push(subScoreArray);
         }
     }
     //if new col value is pos remove a sting from all arrays
     if(newCol<0){
         for(let i=0; i<Math.abs(newCol);i++){
             gameArray.forEach(subArray => {
-                subArray.pop();
-            });
-            scoreArray.forEach(subArray => {
                 subArray.pop();
             });
         }
@@ -409,9 +345,6 @@ function updateArray(){
             gameArray.forEach(subArray => {
                 subArray.push("");
             });
-            scoreArray.forEach(subArray => {
-                subArray.push(0);
-            });
         }
     }
     startRowSlider = endRowSlider;
@@ -421,129 +354,6 @@ function updateArray(){
 
 function getAgent(i,j){
     return gameArray[i][j];
-}
-
-//Calculates the score using a score matrix
-function score(mainAgent, i,j) {
-    let scoreTable = [
-        /*Empty*/   [-10,-10,-10,-10], //Empty cells need to have a score of < -8 otherwise they could get imitated
-        /*Altruist*/[0,1-costOfA,-costOfA,-costOfA],
-        /*Egoist*/  [0,1,0,-1],
-        /*Hooligan*/[0,1,1,-1]
-    ];
-    if (i < 0 || i >= Number(rowSlider.value)) return 0;
-    if (j < 0 || j >= Number(colSlider.value)) return 0;
-    let neighbor = getAgent(i,j);
-    let mainIndex = 0;
-    let neighborIndex = 0;
-    switch (mainAgent) {
-        case "":
-            mainIndex = 0;
-            break;
-        case "A":
-            mainIndex = 1;
-            break;
-        case "E":
-            mainIndex = 2;
-            break;
-        case "H":
-            mainIndex = 3;
-            break;
-    }
-    switch (neighbor) {
-        case "":
-            neighborIndex = 0;
-            break;
-        case "A":
-            neighborIndex = 1;
-            break;
-        case "E":
-            neighborIndex = 2;
-            break;
-        case "H":
-            neighborIndex = 3;
-            break;
-    }
-    return scoreTable[mainIndex][neighborIndex];
-
-}
-
-//Given a cell position, find the total score given to it by all its neighbors using the score function
-function sumOfNeighbors(i,j) {
-    //All of this stuff is to account for edge cases (literally)
-    let rowMod = Number(rowSlider.value);
-    let colMod = Number(colSlider.value);
-
-    let mainAgent = getAgent(i,j);
-
-    let iSubMod = (i-1) % rowMod;
-    if (iSubMod < 0) {
-        iSubMod = iSubMod + rowMod;
-    }
-    let iMod = i % rowMod;
-    if (iMod < 0) {
-        iMod = iMod + rowMod;
-    }
-    let iPlusMod = (i+1) % rowMod;
-    if (iPlusMod < 0) {
-        iPlusMod = iPlusMod + rowMod;
-    }
-
-    let jSubMod = (j-1) % colMod;
-    if (jSubMod < 0) {
-        jSubMod += colMod;
-    }
-    let jMod = j % colMod;
-    if (jMod < 0) {
-        jMod += colMod;
-    }
-    let jPlusMod = (j+1) % colMod;
-    if (jPlusMod < 0) {
-        jPlusMod += colMod;
-    }
-    //Here's the actual logic for calculating it. It probably could be done in a less brute force way but this works
-    return(
-        score(mainAgent, iSubMod,jSubMod) +
-        score(mainAgent, iSubMod,jMod) +
-        score(mainAgent, iSubMod,jPlusMod)
-
-        +   score(mainAgent, iMod,jSubMod) + //skip your own cell
-        score(mainAgent, iMod,jPlusMod)
-
-        +   score(mainAgent, iPlusMod,jSubMod) +
-        score(mainAgent, iPlusMod,jMod) +
-        score(mainAgent, iPlusMod,jPlusMod));
-}
-
-//Same thing as sumOfNeighbors but without the modular looping logic
-function sumOfNeighborsNoLoop(i,j){
-    let mainAgent = getAgent(i,j);
-    return(
-        score(mainAgent, i-1,j-1) +
-        score(mainAgent, i-1,j) +
-        score(mainAgent, i-1,j+1)
-
-        +   score(mainAgent, i,j-1) +
-        score(mainAgent, i,j+1)
-
-        +   score(mainAgent, i+1,j-1) +
-        score(mainAgent, i+1,j) +
-        score(mainAgent, i+1,j+1));
-}
-
-//Updates the scoreArray for all cells
-function updateScores() {
-    for (let i = 0; i < rowSlider.value; i++) {
-        for (let j = 0; j < colSlider.value; j++) {
-            if (loopWalls){
-                scoreArray[i][j] = sumOfNeighbors(i,j);
-            }
-            else{
-                scoreArray[i][j] = sumOfNeighborsNoLoop(i,j);
-            }
-        }
-    }
-    console.log(scoreArray); //debug purposes
 }
 
 //Given the score array, update the gameArray using imitation dynamics
@@ -565,16 +375,14 @@ function updateGameArray() {
         }
     }
 
-
-    updateScores();
     //Imitation dynamics
     for (let i = 0; i < rowSlider.value; i++) {
         for (let j = 0; j < colSlider.value; j++) {
             if (loopWalls){
-                tempGameArray[i][j] = imitateNeighbors(i,j);
+                tempGameArray[i][j] = updateDisease(i,j);
             }
             else{
-                tempGameArray[i][j] = noLoopImitate(i,j);
+                //tempGameArray[i][j] = noLoopUpdateDisease(i,j);
             }
         }
     }
@@ -586,97 +394,63 @@ function updateGameArray() {
     }
 }
 
-//lots of modulus stuff to just allow for screen wrapping
-//Given a cell position, imitate the immediate neighbor with the highest score
-function imitateNeighbors(i, j) {
+function countInfectedNeighbors(i,j) {
     let rowMod = Number(rowSlider.value);
     let colMod = Number(colSlider.value);
-
-    let scoreMax = -100;
-    let returnAgent = getAgent(i, j);
-
-    let bestAgents = [];
-    for (let d = -1; d <= 1; d++) {
-        for (let e = -1; e <= 1; e++) {
-            if (d === 0 && e === 0) { //skip over your own cell
-                continue;
-            }
-            let iMod = (i + d) % rowMod;
-            let jMod = (j + e) % colMod;
-            if (iMod < 0){
-                iMod += rowMod;
-            }
-            if (jMod < 0){
-                jMod += colMod;
-            }
-            if (getAgent(iMod, jMod) === "") continue;
-
-            if (scoreArray[iMod][jMod] > scoreMax) {
-                scoreMax = scoreArray[iMod][jMod];
-                returnAgent = getAgent(iMod, jMod);
-                bestAgents = [getAgent(iMod,jMod)];
-            } else if (scoreArray[iMod][jMod] === scoreMax) {
-                bestAgents.push(getAgent(iMod, jMod));
+    let infectedCount = 0;
+    for (let d = -1; d <= 1; d++){
+        for (let e = -1; e <= 1; e++){
+            //select the valid adjacent cells to check
+            //Delete if statement if you want to check all adjacent cells
+            if (!(e === 0 && d ===0)){
+                    let iMod = (i + d) % rowMod;
+                    let jMod = (j + e) % colMod;
+                    if (iMod < 0){
+                        iMod += rowMod;
+                    }
+                    if (jMod < 0){
+                        jMod += colMod;
+                    }
+                    if (getAgent(iMod,jMod) === "I"){
+                        infectedCount++;
+                    }
             }
         }
     }
-    return evaluateBestAgents(bestAgents, i, j);
+    console.log(infectedCount);
+    return infectedCount;
 }
 
-//Same thing as imitateNeighbors but without the modular looping logic
-function noLoopImitate(i,j) {
-    let scoreMax = -100;
-    let returnAgent = getAgent(i, j);
-    let bestAgents = [];
-    for (let d = -1; d <= 1; d++) {
-        for (let e = -1; e <= 1; e++) {
-            if (d === 0 && e === 0) { //skip over your own cell
-                continue;
-            }
-            let iTemp = i + d;
-            let jTemp = j + e;
-            if (iTemp >= rowSlider.value || jTemp >= colSlider.value || iTemp < 0 || jTemp < 0) continue;
 
-            if (scoreArray[iTemp][jTemp] > scoreMax) {
-                scoreMax = scoreArray[iTemp][jTemp];
-                returnAgent = getAgent(iTemp, jTemp);
-                bestAgents = [getAgent(iTemp,jTemp)];
-            } else if (scoreArray[iTemp][jTemp] === scoreMax) {
-                bestAgents.push(getAgent(iTemp, jTemp));
-            }
+//lots of modulus stuff to just allow for screen wrapping
+//Given a cell position, return the immediate neighbor with the highest score
+function updateDisease(i, j) {
+    let mainAgent = getAgent(i, j);
+    if (mainAgent === "R" || mainAgent === "W") return mainAgent;
+    if (mainAgent === "S") {
+        if (countInfectedNeighbors(i, j) / 8 >= threshold) {
+            return "I";
+        }
+        else {
+            return mainAgent;
         }
     }
-    if (getAgent(i,j) === "") {
-        for (let a of bestAgents){
-            if (a!=="") return a;
-        }
+    //Infected code. change later
+    if (mainAgent === "I") {
+        return mainAgent;
     }
-    return evaluateBestAgents(bestAgents, i, j);
+
+    if (mainAgent === "") {
+        return "S";
+    }
 }
 
-function evaluateBestAgents(bestAgents, i, j){
-    if (bestAgents.length === 0) {
-        return getAgent(i, j);
-    }
-    if (bestAgents.length === 1) {
-        return bestAgents[0];
-    }
-    if (bestAgents.length === 8) {
-        return bestAgents[0];
-    }
-    //If there's a tie, go against the status quo. If that's not possible (all agents are the same), stick with it.
-    for (let a of bestAgents){
-        if (a !== getAgent(i,j)){
-            return a;
-        }
-    }
-    return getAgent(i,j);
-}
 
 //Advances the game state by one timestep
 function advanceGameState(){
     updateGameArray();
     updateCells();
+    console.log(gameArray);
 }
 
 //Function for advancing the game state on a loop
@@ -694,18 +468,15 @@ function updateInterval(speed) {
 }
 
 //Function for randomizing the gameArray given an altruistWeight, egoistWeight, and the hooliganWeight can be inferred
-function randomizeGameArray(aWeight, eWeight) {
+function randomizeGameArray(iWeight) {
     for (let i = 0; i < rowSlider.value; i++) {
         for (let j = 0; j < colSlider.value; j++) {
             let randomValue = Math.floor(Math.random()*100);
-            if (randomValue < aWeight) {
-                gameArray[i][j]="A";
-            }
-            else if (randomValue < Number(aWeight) + Number(eWeight)) {
-                gameArray[i][j]="E";
+            if (randomValue < iWeight) {
+                gameArray[i][j]="I";
             }
             else {
-                gameArray[i][j]="H";
+                gameArray[i][j] = "S";
             }
         }
     }
