@@ -1,0 +1,188 @@
+body {
+    background-color: #E6DDCC;
+}
+
+#gridContainer {
+    display: grid;
+    justify-content: center;
+    position: relative;
+    margin: auto;
+ }
+
+.cell {
+    background-color: #f1f1f1;
+    border: 1px solid black;
+    text-align: center;
+    padding-top: 5px;
+    width: 30px;
+    height: 25px;
+}
+
+.cell:hover {
+    cursor: default;
+}
+
+#settingsContainer {
+    position: absolute;
+    bottom: 10px;
+    left: 1%;
+    width: 98%;
+    border: 2px solid black;
+}
+
+#sliderContainer {
+    position: relative;
+    border: 3px solid black;
+    width: 220px;
+}
+
+.sliderDiv {
+    position:relative;
+    left:5px;
+    top:5px;
+}
+
+.altruistCell {
+    background-color: lightblue;
+}
+.egoistCell {
+    background-color: lightsalmon;
+}
+.hooliganCell {
+    background-color: lightgreen;
+}
+
+#buttonContainer {
+    position: relative;
+    border: 3px solid black;
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    width: 300px;
+    padding: 10px;
+    justify-content: center;
+    text-align: center;
+}
+.agentButton {
+    user-select: none;
+    border: 1px solid black;
+    padding: 3px;
+    margin-right:15px;
+    margin-left:15px;
+}
+.agentButton:hover {
+    cursor: pointer;
+}
+
+#resetButton {
+    user-select: none;
+    position: absolute;
+    border: 3px solid black;
+    width: 100px;
+    padding: 10px;
+    background-color: lightcoral;
+    justify-content: center;
+    text-align: center;
+    left: 50%;
+    top:0;
+    transform: translate(-50%);
+}
+
+#loopButton {
+    user-select: none;
+    position: absolute;
+    border: 3px solid black;
+    width: 100px;
+    padding: 10px;
+    background-color: white;
+    justify-content: center;
+    text-align: center;
+    left: 75%;
+    top:100px;
+    transform: translate(-50%);
+}
+#loopButton:hover {
+    cursor: pointer;
+}
+
+#advanceButton {
+    user-select: none;
+    position: absolute;
+    border: 3px solid black;
+    width: 100px;
+    padding: 10px;
+    background-color: lightgreen;
+    justify-content: center;
+    text-align: center;
+    right: 0;
+    top: 0;
+}
+#runButton {
+    user-select: none;
+    position: absolute;
+    border: 3px solid black;
+    width: 100px;
+    padding: 10px;
+    background-color: lightgreen;
+    justify-content: center;
+    text-align: center;
+    right: 0;
+    top: 100px;
+}
+
+#speedSliderDiv{
+    position: absolute;
+    right: 200px;
+    top: 0;
+    border: 3px solid black;
+    width: 250px;
+    height: 80px;
+}
+#speedSliderDiv p {
+    position: absolute;
+    left: 20px;
+}
+
+#resetButton:hover {
+    cursor: pointer;
+}
+
+#advanceButton:hover {
+    cursor: pointer;
+}
+
+#runButton:hover {
+    cursor: pointer;
+}
+
+#randomSliderDiv{
+    position: absolute;
+    border: 3px solid black;
+    width: 350px;
+    padding: 10px;
+    justify-content: center;
+    text-align: center;
+    left: 50%;
+    bottom:0;
+    transform: translate(-50%);
+}
+#randomSliders {
+    justify-content: center;
+    display: grid;
+    grid-template-rows: 30px 30px 30px;
+    grid-template-columns: 120px 120px;
+}
+
+#generateButton{
+    position: relative;
+    left:50%;
+    transform: translate(-50%);
+    user-select: none;
+    border: 1px solid black;
+    padding: 3px;
+    margin-bottom: 10px;
+    background-color: white;
+    width: 100px;
+}
+#generateButton:hover {
+    cursor: pointer;
+}
