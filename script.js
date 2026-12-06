@@ -12,6 +12,13 @@ recoveredButton.style.setProperty("background-color","#FFFFFF");
 //Global variable for determining which agent to update a cell with (draw mode)
 let updateID = "S";
 
+let timerLength = 10;
+
+let deathChance = 1/10;
+
+let threshold = 1/8;
+
+
 //Event listeners for when the altruist/egoist buttons are clicked
 susceptibleButton.addEventListener("click", () => {
     selectSusceptibles();
@@ -172,8 +179,15 @@ resetButton.addEventListener("click", () => {
     startRowSlider = 10;
     startColSlider = 10;endRowSlider = 10;
     endColSlider = 10;
+    resetTimer();
     updateGridSize();
 });
+
+function resetTimer() {
+    for (let i = 0; i < rowSlider.value * colSlider.value; i++){
+        document.getElementById(i.toString()).dataset.infectedTimer = timerLength.toString();
+    }
+}
 
 //Looping button functionality (enable / disable looping walls)
 let loopWalls = 1;
@@ -212,7 +226,6 @@ runButton.addEventListener("click", () => {
 
 //Now we get into the actual code for the simulation
 
-let threshold = 1/2;
 
 //Used for storing the state of the game board
 let gameArray = [
@@ -240,6 +253,7 @@ function updateGridSize(){
         const cell = document.createElement("div");
         cell.classList.add('cell');
         cell.id = i.toString();
+        cell.dataset.infectedTimer = timerLength.toString();
         // Anything interactive goes here:
         cell.addEventListener("mouseover", (e) => { //For dragging functionality
             e.preventDefault(); //prevents browser from thinking we're dragging the cell around
@@ -263,7 +277,10 @@ function cellClick(cell) {
     let cellCol = cell.id % colSlider.value;
     updateCell(cell, updateID);
     if (updateID === "S") gameArray[cellRow][cellCol] = "S";
-    if (updateID === "I") gameArray[cellRow][cellCol] = "I";
+    if (updateID === "I") {
+        gameArray[cellRow][cellCol] = "I";
+        cell.dataset.infectedTimer = timerLength.toString();
+    }
     if (updateID === "R") gameArray[cellRow][cellCol] = "R";
 }
 //Given a cell and a parameter (akin to updateID), update that cell according to the parameter.
@@ -298,11 +315,15 @@ function updateCell(cell, param){
 function updateCells() {
     for (let i = 0; i < rowSlider.value; i++) {
         for (let j = 0; j < colSlider.value; j++) {
-            let Str = (Number(colSlider.value) * i + j).toString();
+            let Str = getCellID(i,j).toString();
             let cell = document.getElementById(Str);
             updateCell(cell, getAgent(i,j));
         }
     }
+}
+
+function getCellID(i,j) {
+    return Number(colSlider.value) * i + j;
 }
 
 function updateArray(){
@@ -321,7 +342,7 @@ function updateArray(){
         for(let i=0; i<Math.abs(newRow);i++){
             gameArray.pop();
         }
-        //if new row val is greater add a row(asked AI for method and syntax help)
+        //if new row val is greater add a row
     }else if(newRow>0){
         for(let i=0; i<newRow;i++){
             let subGameArray = new Array("");
@@ -417,7 +438,6 @@ function countInfectedNeighbors(i,j) {
             }
         }
     }
-    console.log(infectedCount);
     return infectedCount;
 }
 
@@ -425,6 +445,7 @@ function countInfectedNeighbors(i,j) {
 //lots of modulus stuff to just allow for screen wrapping
 //Given a cell position, return the immediate neighbor with the highest score
 function updateDisease(i, j) {
+    let cell = document.getElementById(getCellID(i,j).toString());
     let mainAgent = getAgent(i, j);
     if (mainAgent === "R" || mainAgent === "W") return mainAgent;
     if (mainAgent === "S") {
@@ -437,7 +458,20 @@ function updateDisease(i, j) {
     }
     //Infected code. change later
     if (mainAgent === "I") {
-        return mainAgent;
+        let timerObject = cell.dataset.infectedTimer;
+        let timer = Number(timerObject);
+        console.log(timer);
+        if (timer === 0){
+            let randomValue = Math.random();
+            if (randomValue < deathChance){
+                return "R";
+            }
+        }
+        else {
+            console.log((timer - 1).toString())
+            cell.dataset.infectedTimer = (timer - 1).toString();
+        }
+        return "I";
     }
 
     if (mainAgent === "") {
@@ -450,7 +484,6 @@ function updateDisease(i, j) {
 function advanceGameState(){
     updateGameArray();
     updateCells();
-    console.log(gameArray);
 }
 
 //Function for advancing the game state on a loop
@@ -469,6 +502,7 @@ function updateInterval(speed) {
 
 //Function for randomizing the gameArray given an altruistWeight, egoistWeight, and the hooliganWeight can be inferred
 function randomizeGameArray(iWeight) {
+    resetTimer();
     for (let i = 0; i < rowSlider.value; i++) {
         for (let j = 0; j < colSlider.value; j++) {
             let randomValue = Math.floor(Math.random()*100);

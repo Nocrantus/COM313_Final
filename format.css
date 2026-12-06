@@ -49,10 +49,7 @@ body {
     background-color: lightgreen;
 }
 .recoveredCell {
-    background-color: lightgray;
-}
-.wallCell {
-    background-color: black;
+    background-color: dimgray;
 }
 
 #buttonContainer {
