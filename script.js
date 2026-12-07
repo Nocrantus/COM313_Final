@@ -146,7 +146,7 @@ let deathSliderValue = document.querySelector("#deathValue");
 deathSliderValue.textContent = deathSlider.value.toString();
 deathSlider.addEventListener("input", (event) => {
     deathSliderValue.textContent = event.target.value;
-    deathChance = event.target.value;
+    deathChance = event.target.value / 100;
 });
 
 //Event listener for updating the revive slider
@@ -156,7 +156,7 @@ let reviveSliderValue = document.querySelector("#reviveValue");
 reviveSliderValue.textContent = reviveSlider.value.toString();
 reviveSlider.addEventListener("input", (event) => {
     reviveSliderValue.textContent = event.target.value;
-    reviveChance = event.target.value;
+    reviveChance = event.target.value / 100;
 });
 
 //Event listener for updating the threshold slider
