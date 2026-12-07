@@ -4,30 +4,35 @@ let gridContainer = document.getElementById('gridContainer');
 //Initialize the altruist / egoist / hooligan buttons
 let susceptibleButton = document.getElementById("susceptibleButton");
 let infectedButton = document.getElementById("infectedButton");
-let recoveredButton = document.getElementById("recoveredButton");
+let removedButton = document.getElementById("removedButton");
+let wallButton = document.getElementById("wallButton");
 susceptibleButton.style.setProperty("background-color","#d3d3d3");
 infectedButton.style.setProperty("background-color","#FFFFFF");
-recoveredButton.style.setProperty("background-color","#FFFFFF");
+removedButton.style.setProperty("background-color","#FFFFFF");
+wallButton.style.setProperty("background-color","#FFFFFF");
 
 //Global variable for determining which agent to update a cell with (draw mode)
 let updateID = "S";
 
 let timerLength = 10;
 
-let deathChance = 1/10;
+let sisMode = false;
+let loopWalls = true;
 
-let threshold = 1/8;
 
 
-//Event listeners for when the altruist/egoist buttons are clicked
+//Event listeners for when the agent buttons are clicked
 susceptibleButton.addEventListener("click", () => {
     selectSusceptibles();
 });
 infectedButton.addEventListener("click", () => {
     selectInfecteds();
 });
-recoveredButton.addEventListener("click", () => {
-    selectRecovereds();
+removedButton.addEventListener("click", () => {
+    selectRemoveds();
+});
+wallButton.addEventListener("click", () => {
+    selectWalls();
 });
 
 //Self-explanatory I feel. Mostly style stuff
@@ -36,21 +41,32 @@ function selectSusceptibles() {
     updateID = "S";
     susceptibleButton.style.setProperty("background-color","#d3d3d3");
     infectedButton.style.setProperty("background-color","#FFFFFF");
-    recoveredButton.style.setProperty("background-color","#FFFFFF");
+    removedButton.style.setProperty("background-color","#FFFFFF");
+    wallButton.style.setProperty("background-color", "#FFFFFF");
 }
 function selectInfecteds() {
     console.log("Infected mode engaged");
     updateID = "I";
     susceptibleButton.style.setProperty("background-color","#FFFFFF");
     infectedButton.style.setProperty("background-color","#d3d3d3");
-    recoveredButton.style.setProperty("background-color","#FFFFFF");
+    removedButton.style.setProperty("background-color","#FFFFFF");
+    wallButton.style.setProperty("background-color", "#FFFFFF");
 }
-function selectRecovereds() {
-    console.log("Recovered mode engaged");
+function selectRemoveds() {
+    console.log("Removed mode engaged");
     updateID = "R";
     susceptibleButton.style.setProperty("background-color","#FFFFFF");
     infectedButton.style.setProperty("background-color","#FFFFFF");
-    recoveredButton.style.setProperty("background-color","#d3d3d3");
+    removedButton.style.setProperty("background-color","#d3d3d3");
+    wallButton.style.setProperty("background-color", "#FFFFFF");
+}
+function selectWalls() {
+    console.log("Wall mode engaged");
+    updateID = "W";
+    susceptibleButton.style.setProperty("background-color","#FFFFFF");
+    infectedButton.style.setProperty("background-color","#FFFFFF");
+    removedButton.style.setProperty("background-color","#FFFFFF");
+    wallButton.style.setProperty("background-color", "#d3d3d3");
 }
 
 //Keyboard support
@@ -58,7 +74,8 @@ let body = document.querySelector("body");
 body.addEventListener("keydown", (e) => {
     if (e.key === "s") selectSusceptibles();
     if (e.key === "i") selectInfecteds();
-    if (e.key === "r") selectRecovereds();
+    if (e.key === "r") selectRemoveds();
+    if (e.key === "w") selectWalls();
     if (e.code === "Space") { //Runs the program on space
         if (!running) {
             running = true;
@@ -111,6 +128,45 @@ colSlider.addEventListener("input", (event) => {
     colSliderValue.textContent = event.target.value;
     updateArray();
     updateGridSize();
+});
+
+//Event listener for updating the timer slider
+let timerSlider = document.querySelector("#timerSlider");
+let timerSliderValue = document.querySelector("#timerValue");
+timerSliderValue.textContent = timerSlider.value.toString();
+timerSlider.addEventListener("input", (event) => {
+    timerSliderValue.textContent = event.target.value;
+    timerLength = event.target.value;
+});
+
+//Event listener for updating the death slider
+let deathChance = 1/4;
+let deathSlider = document.querySelector("#deathSlider");
+let deathSliderValue = document.querySelector("#deathValue");
+deathSliderValue.textContent = deathSlider.value.toString();
+deathSlider.addEventListener("input", (event) => {
+    deathSliderValue.textContent = event.target.value;
+    deathChance = event.target.value;
+});
+
+//Event listener for updating the revive slider
+let reviveChance = 1/4;
+let reviveSlider = document.querySelector("#reviveSlider");
+let reviveSliderValue = document.querySelector("#reviveValue");
+reviveSliderValue.textContent = reviveSlider.value.toString();
+reviveSlider.addEventListener("input", (event) => {
+    reviveSliderValue.textContent = event.target.value;
+    reviveChance = event.target.value;
+});
+
+//Event listener for updating the threshold slider
+let threshold = 1/4;
+let thresholdSlider = document.querySelector("#thresholdSlider");
+let thresholdSliderValue = document.querySelector("#thresholdValue");
+thresholdSliderValue.textContent = thresholdSlider.value.toString();
+thresholdSlider.addEventListener("input", (event) => {
+    thresholdSliderValue.textContent = event.target.value;
+    threshold = event.target.value;
 });
 
 //Slider for adjusting simulation speed
@@ -189,21 +245,36 @@ function resetTimer() {
     }
 }
 
-//Looping button functionality (enable / disable looping walls)
-let loopWalls = 1;
+//Sis button functionality
+let sisButton = document.getElementById("sisButton");
+sisButton.style.setProperty("background-color","#FFFFFF");
+sisButton.addEventListener("click", () => {
+    if (sisMode){
+        sisMode = false;
+        sisButton.style.setProperty("background-color","#FFFFFF");
+        return;
+    }
+    if (!sisMode){
+        sisMode = true;
+        sisButton.style.setProperty("background-color","#c3c3c3");
+    }
+});
+
+//loop button functionality
 let loopButton = document.getElementById("loopButton");
 loopButton.style.setProperty("background-color","#c3c3c3");
 loopButton.addEventListener("click", () => {
-    if (loopWalls === 1){
-        loopWalls = 0;
+    if (loopWalls){
+        loopWalls = false;
         loopButton.style.setProperty("background-color","#FFFFFF");
         return;
     }
-    if (loopWalls === 0){
-        loopWalls = 1;
+    if (!loopWalls){
+        loopWalls = true;
         loopButton.style.setProperty("background-color","#c3c3c3");
     }
-})
+});
+
 //Advance button initialization (used to advance the game by one timestep)
 let advanceButton = document.getElementById("advanceButton");
 advanceButton.addEventListener("click", () => {
@@ -281,32 +352,46 @@ function cellClick(cell) {
         gameArray[cellRow][cellCol] = "I";
         cell.dataset.infectedTimer = timerLength.toString();
     }
-    if (updateID === "R") gameArray[cellRow][cellCol] = "R";
+    if (updateID === "R") {
+        gameArray[cellRow][cellCol] = "R";
+        cell.dataset.infectedTimer = timerLength.toString();
+    }
+    if (updateID === "W") gameArray[cellRow][cellCol] = "W";
 }
 //Given a cell and a parameter (akin to updateID), update that cell according to the parameter.
 function updateCell(cell, param){
     if (param === "S") {
         cell.classList.add("susceptibleCell");
         cell.classList.remove("infectedCell");
-        cell.classList.remove("recoveredCell");
+        cell.classList.remove("removedCell");
+        cell.classList.remove("wallCell");
         cell.innerHTML = "<span><strong>S</strong></span>";
     }
     if (param === "I") {
         cell.classList.add("infectedCell");
         cell.classList.remove("susceptibleCell");
-        cell.classList.remove("recoveredCell");
+        cell.classList.remove("removedCell");
+        cell.classList.remove("wallCell");
         cell.innerHTML = "<span><strong>I</strong></span>";
     }
     if (param === "R") {
-        cell.classList.add("recoveredCell");
+        cell.classList.add("removedCell");
         cell.classList.remove("susceptibleCell");
         cell.classList.remove("infectedCell");
+        cell.classList.remove("wallCell");
         cell.innerHTML = "<span><strong>R</strong></span>";
+    }
+    if (param === "W") {
+        cell.classList.add("wallCell");
+        cell.classList.remove("susceptibleCell");
+        cell.classList.remove("infectedCell");
+        cell.classList.remove("removedCell");
+        cell.innerHTML = "<span><strong>W</strong></span>";
     }
     else if (param === "") {
         cell.classList.remove("susceptibleCell");
         cell.classList.remove("infectedCell");
-        cell.classList.remove("recoveredCell");
+        cell.classList.remove("removedCell");
         cell.innerHTML = "";
     }
 }
@@ -399,12 +484,7 @@ function updateGameArray() {
     //Imitation dynamics
     for (let i = 0; i < rowSlider.value; i++) {
         for (let j = 0; j < colSlider.value; j++) {
-            if (loopWalls){
-                tempGameArray[i][j] = updateDisease(i,j);
-            }
-            else{
-                //tempGameArray[i][j] = noLoopUpdateDisease(i,j);
-            }
+            tempGameArray[i][j] = updateDisease(i,j);
         }
     }
     //Copying the result onto the gameArray
@@ -421,9 +501,8 @@ function countInfectedNeighbors(i,j) {
     let infectedCount = 0;
     for (let d = -1; d <= 1; d++){
         for (let e = -1; e <= 1; e++){
-            //select the valid adjacent cells to check
-            //Delete if statement if you want to check all adjacent cells
-            if (!(e === 0 && d ===0)){
+            if (loopWalls){
+                if (!(e === 0 && d ===0)){
                     let iMod = (i + d) % rowMod;
                     let jMod = (j + e) % colMod;
                     if (iMod < 0){
@@ -435,6 +514,21 @@ function countInfectedNeighbors(i,j) {
                     if (getAgent(iMod,jMod) === "I"){
                         infectedCount++;
                     }
+                }
+            }
+            else {
+                if (!(e === 0 && d ===0)) {
+                    let iTemp = i + d;
+                    let jTemp = j + e;
+
+                    if (iTemp < 0 || (iTemp > rowMod - 1) || (jTemp < 0) || (jTemp > colMod - 1)) {
+                        continue;
+                    }
+
+                    if (getAgent(iTemp,jTemp) === "I"){
+                        infectedCount++;
+                    }
+                }
             }
         }
     }
@@ -447,7 +541,27 @@ function countInfectedNeighbors(i,j) {
 function updateDisease(i, j) {
     let cell = document.getElementById(getCellID(i,j).toString());
     let mainAgent = getAgent(i, j);
-    if (mainAgent === "R" || mainAgent === "W") return mainAgent;
+
+    let timerObject = cell.dataset.infectedTimer;
+    let timer = Number(timerObject);
+
+    if (mainAgent === "R") {
+        console.log(timer);
+        if (sisMode){
+            if (timer === 0){
+                let randomValue = Math.random();
+                if (randomValue < reviveChance){
+                    cell.dataset.infectedTimer = timerLength.toString();
+                    return "S";
+                }
+            }
+            else {
+                console.log((timer - 1).toString())
+                cell.dataset.infectedTimer = (timer - 1).toString();
+            }
+        }
+        return "R";
+    }
     if (mainAgent === "S") {
         if (countInfectedNeighbors(i, j) / 8 >= threshold) {
             return "I";
@@ -458,12 +572,11 @@ function updateDisease(i, j) {
     }
     //Infected code. change later
     if (mainAgent === "I") {
-        let timerObject = cell.dataset.infectedTimer;
-        let timer = Number(timerObject);
         console.log(timer);
         if (timer === 0){
             let randomValue = Math.random();
             if (randomValue < deathChance){
+                cell.dataset.infectedTimer = timerLength.toString();
                 return "R";
             }
         }

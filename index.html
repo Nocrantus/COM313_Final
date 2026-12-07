@@ -46,8 +46,11 @@
             <div id="infectedButton" class="agentButton">
                 <p>Infected</p>
             </div>
-            <div id="recoveredButton" class="agentButton">
-                <p>Recovered</p>
+            <div id="removedButton" class="agentButton">
+                <p>Removed</p>
+            </div>
+            <div id="wallButton" class="agentButton">
+                <p>Wall</p>
             </div>
         </div>
 
@@ -63,8 +66,66 @@
             <p><strong>Run</strong></p>
         </div>
 
+        <div id="sisButton">
+            <p><strong>SIS Mode</strong></p>
+        </div>
         <div id="loopButton">
-            <p><strong>Edges Loop</strong></p>
+            <p><strong>Loop Walls</strong></p>
+        </div>
+
+        <div id="settingsSliderContainer">
+            <div class = settingsSliders>
+                <input
+                        type="range"
+                        id="timerSlider"
+                        name="timerSlider"
+                        value="10"
+                        min="0"
+                        max="50"
+                        step="1"
+                        class = "sliders"
+                />
+                <label for="timerSlider"><span id="timerValue"></span> rounds until change</label>
+            </div>
+            <div class = "settingsSliders">
+                <input
+                        type="range"
+                        id="deathSlider"
+                        name="deathSlider"
+                        value="25"
+                        min="0"
+                        max="100"
+                        step="1"
+                        class = "sliders"
+                />
+                <label for="deathSlider"><span id="deathValue"></span> % chance of death</label>
+            </div>
+            <div class = "settingsSliders">
+                <input
+                        type="range"
+                        id="reviveSlider"
+                        name="reviveSlider"
+                        value="25"
+                        min="0"
+                        max="100"
+                        step="1"
+                        class = "sliders"
+                />
+                <label for="reviveSlider"><span id="reviveValue"></span> % chance of revive</label>
+            </div>
+            <div class = "settingsSliders" id = "bottomSlider">
+                <input
+                        type="range"
+                        id="thresholdSlider"
+                        name="thresholdSlider"
+                        value="2"
+                        min="0"
+                        max="8"
+                        step="1"
+                        class = "sliders"
+                />
+                <label for="thresholdSlider">infection threshold = <span id="thresholdValue"></span>/8</label>
+            </div>
         </div>
 
         <div id="speedSliderDiv">
