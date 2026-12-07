@@ -216,16 +216,16 @@ gridContainer.addEventListener("mouseup", (e) => {
 let resetButton = document.getElementById("resetButton");
 resetButton.addEventListener("click", () => {
     gameArray = [
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""],
-        ["","","","","","","","","",""]
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"],
+        ["S","S","S","S","S","S","S","S","S","S"]
     ];
 
     rowSlider.value = 10;
@@ -300,16 +300,16 @@ runButton.addEventListener("click", () => {
 
 //Used for storing the state of the game board
 let gameArray = [
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
-    ["","","","","","","","","",""],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
+    ["S","S","S","S","S","S","S","S","S","S"],
 ];
 
 //This function updates the size of the grid every time it is called
@@ -388,12 +388,6 @@ function updateCell(cell, param){
         cell.classList.remove("removedCell");
         cell.innerHTML = "<span><strong>W</strong></span>";
     }
-    else if (param === "") {
-        cell.classList.remove("susceptibleCell");
-        cell.classList.remove("infectedCell");
-        cell.classList.remove("removedCell");
-        cell.innerHTML = "";
-    }
 }
 
 //Update all of the cells on screen with the data from gameArray;
@@ -430,9 +424,9 @@ function updateArray(){
         //if new row val is greater add a row
     }else if(newRow>0){
         for(let i=0; i<newRow;i++){
-            let subGameArray = new Array("");
+            let subGameArray = new Array("S");
             for (let j = 1; j<colSlider.value;j++){
-                subGameArray.push("");
+                subGameArray.push("S");
             }
             gameArray.push(subGameArray);
         }
@@ -449,7 +443,7 @@ function updateArray(){
     }else if(newCol>0){
         for(let i=0; i<newCol;i++){
             gameArray.forEach(subArray => {
-                subArray.push("");
+                subArray.push("S");
             });
         }
     }
@@ -470,7 +464,7 @@ function updateGameArray() {
     for (let i = 0; i < rowSlider.value; i++) {
         let subArray = [];
         for (let i = 0; i < colSlider.value; i++) {
-            subArray.push("");
+            subArray.push("S");
         }
         tempGameArray.push(subArray);
     }
@@ -587,10 +581,6 @@ function updateDisease(i, j) {
             cell.dataset.infectedTimer = (timer - 1).toString();
         }
         return "I";
-    }
-
-    if (mainAgent === "") {
-        return "S";
     }
 }
 
