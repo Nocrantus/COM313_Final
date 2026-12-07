@@ -166,7 +166,7 @@ let thresholdSliderValue = document.querySelector("#thresholdValue");
 thresholdSliderValue.textContent = thresholdSlider.value.toString();
 thresholdSlider.addEventListener("input", (event) => {
     thresholdSliderValue.textContent = event.target.value;
-    threshold = event.target.value;
+    threshold = event.target.value / 8;
 });
 
 //Slider for adjusting simulation speed
@@ -563,7 +563,9 @@ function updateDisease(i, j) {
         return "R";
     }
     if (mainAgent === "S") {
+        console.log("threshold: " + threshold);
         if (countInfectedNeighbors(i, j) / 8 >= threshold) {
+            console.log("threshold reached");
             return "I";
         }
         else {
